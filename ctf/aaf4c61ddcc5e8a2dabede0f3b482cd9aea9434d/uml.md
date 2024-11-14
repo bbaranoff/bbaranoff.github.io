@@ -1,6 +1,4 @@
-Lors de la création d'un **portfolio personnel**, en particulier un site web comme celui que vous hébergez sur **GitHub Pages avec Jekyll**, plusieurs aspects du système peuvent être représentés avec des diagrammes UML (Unified Modeling Language). Les diagrammes UML sont utilisés pour visualiser, spécifier, construire et documenter les composants du système.
-
-Voici les principaux types de diagrammes UML qui peuvent être utiles pour un portfolio, en fonction des besoins de modélisation. Pour un site web de portfolio personnel, certains diagrammes sont plus pertinents que d'autres, en fonction de la structure et de la fonctionnalité du site.
+# Diagrammes
 
 ### 1. **Diagramme de cas d'utilisation (Use Case Diagram)**
 

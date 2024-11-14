@@ -1,6 +1,4 @@
-Voici un guide détaillé pour installer Git sur Ubuntu et effectuer diverses opérations Git comme **push**, **pull**, **commit**, **fork**, **force push**, **checkout**, **branches**, et **merge**.
-
-### 1. Installation de Git sur Ubuntu
+# Installation de Git sur Ubuntu
 
 Avant tout, vous devez installer Git sur votre machine Ubuntu. Suivez les étapes ci-dessous.
 
