@@ -517,13 +517,22 @@ a:hover {
   background: var(--code-bg);
 }
 
-/* Tableaux « clé / valeur » sans en-tête (| | |) : pas de ligne vide. */
-.prose th:empty {
-  display: none;
-}
-
 .prose tbody tr {
   background: var(--surface);
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 36px;
+}
+
+.prose .logos img {
+  display: block;
+  width: auto;
+  height: 52px;
+  padding: 4px;
 }
 
 .prose details {
@@ -1175,6 +1184,10 @@ a.card:hover {
 .link-list span {
   font-size: 14.5px;
   color: var(--muted);
+}
+
+.home-links {
+  margin-top: 20px;
 }
 
 .columns {

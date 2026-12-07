@@ -88,6 +88,13 @@
     });
   }
 
+  /* Tableaux « clé / valeur » (| | |) : pas de ligne d'en-tête vide -------- */
+  function initTables() {
+    document.querySelectorAll(".prose thead").forEach(function (head) {
+      if (!head.textContent.trim()) head.hidden = true;
+    });
+  }
+
   /* Liens externes : nouvel onglet ---------------------------------------- */
   function initExternalLinks() {
     document.querySelectorAll("a[href^='http']").forEach(function (link) {
@@ -166,6 +173,7 @@
   initToc(); // avant les ancres, pour lire le texte brut des titres
   initHeadingAnchors();
   initCodeLabels();
+  initTables();
   initExternalLinks();
   initSearch();
   removeLegacyServiceWorker();

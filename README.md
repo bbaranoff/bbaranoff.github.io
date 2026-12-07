@@ -9,7 +9,7 @@ logicielle (SDR). Site Jekyll publié sur GitHub Pages :
 | Dossier | Rôle |
 |---|---|
 | `index.md` | Page d'accueil |
-| `whoami.md` | Parcours, expérience, contributions |
+| `whoami.md` | Page « À propos » : parcours, expérience, quotes, contributions |
 | `cours/` | Cours : `methodes/` (Agile, UML, Git) et `telco/` (GSM, baseband, A5/1) |
 | `projects/` | Pages projets (télécom, radio, cryptanalyse) et leurs médias (`projects/assets/`) |
 | `exemples/` | Pages HTML autonomes (wallpaper GSM) |
