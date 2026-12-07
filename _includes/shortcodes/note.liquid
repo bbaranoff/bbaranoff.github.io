@@ -1,9 +1,4 @@
-<div class="toasts note mb-4">
-    <div class="title px-2 py-1">
-        <i class="fa fa-info-circle"></i>
-        {{ __.note | default: "Note" }}
-    </div>
-    <div class="content px-2 py-3">
-        {{ codes | markdownify | strip_newlines -}}
-    </div>
+<div class="callout callout-note">
+  <p class="callout-title">Note</p>
+  <div class="callout-body">{{ codes | markdownify }}</div>
 </div>

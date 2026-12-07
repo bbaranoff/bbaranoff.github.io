@@ -187,8 +187,7 @@ dans OpenBSC (telnet) et dans `~/.osmocom/bb/mobile.cfg`.
 ```note
 
 **Matériel** : un **Motorola C1xx** (baseband Calypso, pour l'Evil-MS via
-osmocom-bb) et une **SIM** de test. Voir aussi l'[émulation du baseband
-Calypso](../cours/telco/2-QEMU-Calypso.md) pour faire tourner ce firmware sans
+osmocom-bb) et une **SIM** de test. Voir aussi l'[émulation du baseband Calypso](../cours/telco/2-QEMU-Calypso.md) pour faire tourner ce firmware sans
 matériel.
 
 ```

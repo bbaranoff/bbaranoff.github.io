@@ -1,38 +1,44 @@
 title: Bastien Baranoff
-description: Resources
+tagline: Cybersécurité & radio logicielle (SDR)
+description: >-
+  Labo public de cybersécurité en radio logicielle : cours, projets et outils,
+  du GSM au baseband émulé, de la cryptanalyse à la LoRa.
+lang: fr
+url: https://bbaranoff.github.io
+author:
+  name: Bastien Baranoff
+  twitter: bastienbaranoff
+twitter:
+  username: bastienbaranoff
+  card: summary
 
+# Mise en page maison (_layouts/, _includes/) : aucun thème gem ni distant.
 theme: null
 
-readme_index:
-  with_frontmatter: true
-
 plugins:
-  - jemoji
-  - jekyll-avatar
+  - jekyll-seo-tag
+  - jekyll-sitemap
   - jekyll-mentions
-  - jekyll-github-metadata
-  - jekyll-cookies
+  - jemoji
 
+# Chargé uniquement après consentement (voir assets/js/consent.js).
 google_analytics: G-VYSL22WMS1
 
 exclude:
-  - .bash
   - .bundle
   - vendor
-  - .github
-  - .vscode
-  - .yarn
-  - CNAME
   - Gemfile
   - Gemfile.lock
-  - jekyll-theme-read-the-docs.gemspec
   - LICENSE
-  - Makefile
-  - node_modules
-  - package-lock.json
-  - package.json
-  - Pipfile
-  - Pipfile.lock
-  - requirements.txt
-  - webpack.config.js
-  - yarn.lock
+  - README.md
+
+# Les .md sans front matter sont rendus en .html ; ne pas publier aussi la source.
+optional_front_matter:
+  remove_originals: true
+
+# Pages hors plan du site (dont la page-réponse du CTF).
+defaults:
+  - scope: { path: "ctf" }
+    values: { sitemap: false }
+  - scope: { path: "google13d1e9a87c24f1c0.html" }
+    values: { sitemap: false }

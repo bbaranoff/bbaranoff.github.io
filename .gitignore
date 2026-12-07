@@ -1,5 +1,14 @@
-_site
-.sass-cache
-.jekyll-cache
+# Build Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-vendor
+
+# Dépendances
+vendor/
+node_modules/
+
+# Divers
+.DS_Store
+*.swp
+*.log

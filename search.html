@@ -1,0 +1,12 @@
+---
+layout: default
+title: Recherche
+nav_exclude: true
+sitemap: false
+---
+<h1>Recherche</h1>
+<form class="search search-page" action="{{ '/search.html' | relative_url }}" method="get" role="search">
+  <input type="search" name="q" id="search-input" placeholder="Rechercher dans le site…" aria-label="Rechercher dans le site" autocomplete="off">
+</form>
+<p id="search-summary" class="search-summary" aria-live="polite"></p>
+<ol id="search-results" class="search-results"></ol>

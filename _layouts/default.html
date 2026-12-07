@@ -1,0 +1,118 @@
+---
+layout: shortcodes
+---
+{%- assign nav_pages = site.html_pages | where_exp: "p", "p.nav_exclude != true" | sort: "path" -%}
+{%- assign nav_indexes = nav_pages | where_exp: "p", "p.dir == p.url" | sort: "nav_order", "last" -%}
+{%- assign is_home = false -%}
+{%- if page.url == "/" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign asset_version = site.time | date: "%s" -%}
+
+{%- comment -%} Page précédente / suivante : les pages sœurs du même dossier. {%- endcomment -%}
+{%- assign prev_page = nil -%}
+{%- assign next_page = nil -%}
+{%- if page.dir != "/" and page.dir != page.url and page.nav_exclude != true -%}
+  {%- assign siblings = nav_pages | where_exp: "p", "p.dir == page.dir" | where_exp: "p", "p.dir != p.url" -%}
+  {%- for p in siblings -%}
+    {%- if p.url == page.url -%}
+      {%- assign i_prev = forloop.index0 | minus: 1 -%}
+      {%- assign i_next = forloop.index0 | plus: 1 -%}
+      {%- if i_prev >= 0 -%}{%- assign prev_page = siblings[i_prev] -%}{%- endif -%}
+      {%- assign next_page = siblings[i_next] -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'fr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#12141f">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ asset_version }}">
+  <script>window.site = { baseurl: {{ site.baseurl | jsonify }}, analyticsId: {{ site.google_analytics | jsonify }} };</script>
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_version }}"></script>
+  <script defer src="{{ '/assets/js/consent.js' | relative_url }}?v={{ asset_version }}"></script>
+</head>
+<body{% if is_home %} class="is-home"{% endif %}>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+
+  <header class="topbar">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="topbar-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M5 20h3l2-9 3 13 3-18 3 16 2-7 2 5h4"/></svg>
+      <span class="brand-text"><strong>{{ site.title }}</strong><small>SDR &amp; cybersécurité</small></span>
+    </a>
+    <form class="search" action="{{ '/search.html' | relative_url }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off">
+    </form>
+    <nav class="nav" aria-label="Navigation principale">
+      {%- include nav.html -%}
+    </nav>
+    <a class="sidebar-link" href="https://github.com/bbaranoff" rel="noopener">github.com/bbaranoff</a>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="page">
+    <main class="content" id="content">
+      {%- unless is_home -%}
+      <div class="page-meta">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="{{ '/' | relative_url }}">Accueil</a>
+          {%- assign crumbs = nav_indexes | sort: "path" -%}
+          {%- for idx in crumbs -%}
+            {%- if idx.url != "/" and idx.url != page.url and page.url contains idx.dir -%}
+              <a href="{{ idx.url | relative_url }}">{{ idx.title | default: idx.dir }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+          <span aria-current="page">{{ page.title | default: page.name }}</span>
+        </nav>
+        {%- if page.path and page.nav_exclude != true -%}
+        <a class="edit-link" href="{% github_edit_link %}" rel="noopener">Modifier sur GitHub</a>
+        {%- endif -%}
+      </div>
+      {%- endunless -%}
+
+      <article class="prose">
+        {%- comment -%} Vidéos YouTube : pas de chargement avant accord (voir consent.js). {%- endcomment -%}
+        {{ content | replace: '<iframe src="https://www.youtube.com/embed/', '<iframe data-consent-src="https://www.youtube-nocookie.com/embed/' }}
+      </article>
+
+      {%- if prev_page or next_page -%}
+      <nav class="pager" aria-label="Pages voisines">
+        {%- if prev_page -%}
+        <a class="pager-prev" href="{{ prev_page.url | relative_url }}" rel="prev"><small>Précédent</small>{{ prev_page.title | default: prev_page.name }}</a>
+        {%- else -%}<span></span>{%- endif -%}
+        {%- if next_page -%}
+        <a class="pager-next" href="{{ next_page.url | relative_url }}" rel="next"><small>Suivant</small>{{ next_page.title | default: next_page.name }}</a>
+        {%- endif -%}
+      </nav>
+      {%- endif -%}
+    </main>
+
+    <footer class="footer">
+      <p>© 2024–{{ site.time | date: "%Y" }} {{ site.author.name }} · <a href="{{ '/privacy.html' | relative_url }}">Confidentialité</a> · <button type="button" class="footer-button" data-consent-open>Gestion des cookies</button> · <a href="{{ site.github.repository_url }}" rel="noopener">Source</a>{% if site.github.build_revision %} · rév. <a href="{{ site.github.repository_url }}/commit/{{ site.github.build_revision }}" rel="noopener">{{ site.github.build_revision | slice: 0, 7 }}</a>{% endif %}</p>
+    </footer>
+  </div>
+
+  {%- include consent.html -%}
+
+  {%- if content contains 'class="language-mermaid"' -%}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "default" });
+  </script>
+  {%- endif -%}
+  {%- if page.content contains "$$" -%}
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"></script>
+  {%- endif -%}
+</body>
+</html>

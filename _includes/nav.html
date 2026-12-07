@@ -1,0 +1,43 @@
+{%- comment -%}
+  Arborescence du site, générée depuis les pages :
+  - un dossier devient une section dès qu'il contient un index.md ;
+  - l'ordre des sections se règle avec `nav_order` dans leur index.md ;
+  - `nav_exclude: true` retire une page du menu.
+  Attend `nav_pages` et `nav_indexes` (définis dans _layouts/default.html).
+{%- endcomment -%}
+<ul class="nav-list">
+  <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Accueil</a></li>
+  {%- for p in nav_pages -%}
+    {%- if p.dir == "/" and p.url != "/" -%}
+      <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | default: p.name }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- for section in nav_indexes -%}
+  {%- assign depth = section.dir | split: "/" | size -%}
+  {%- if depth != 2 -%}{%- continue -%}{%- endif -%}
+  <a class="nav-caption" href="{{ section.url | relative_url }}"{% if page.url == section.url %} aria-current="page"{% endif %}>{{ section.title | default: section.dir }}</a>
+  <ul class="nav-list">
+    {%- for p in nav_pages -%}
+      {%- if p.dir == section.dir and p.url != section.url -%}
+        <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | default: p.name }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for sub in nav_indexes -%}
+      {%- assign sub_parts = sub.dir | split: "/" -%}
+      {%- assign sub_parent = sub_parts | slice: 0, 2 | join: "/" | append: "/" -%}
+      {%- if sub_parts.size == 3 and sub_parent == section.dir -%}
+        <li class="nav-group">
+          <a href="{{ sub.url | relative_url }}"{% if page.url == sub.url %} aria-current="page"{% endif %}>{{ sub.title | default: sub.dir }}</a>
+          <ul class="nav-list">
+            {%- for p in nav_pages -%}
+              {%- if p.dir == sub.dir and p.url != sub.url -%}
+                <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | default: p.name }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endfor -%}
